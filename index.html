@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geraden im Raum – LGS Schritt für Schritt</title>
+<style>
+:root{--ink:#18324b;--muted:#526579;--paper:#f5f8fb;--card:#fff;--line:#d7e1eb;--blue:#1769aa;--orange:#d66a19;--green:#16734b;--sb:#eaf4fc;--sg:#e8f6ef;--so:#fff2e8;--mb:#f7fafc;--hy:#fff3cd;--hp:#ffd9b0;--hz:#c8e6c9;--hs:#9fd0f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e3edf6;--muted:#9fb3c6;--paper:#0f1a26;--card:#17273a;--line:#2c4259;--blue:#6db6f2;--orange:#ff9d57;--green:#5fd39a;--sb:#173a58;--sg:#173b2c;--so:#3b2a1a;--mb:#13202f;--hy:#5a4a14;--hp:#6b4216;--hz:#1f5a3a;--hs:#1f5a8a}}
+:root[data-theme="dark"]{--ink:#e3edf6;--muted:#9fb3c6;--paper:#0f1a26;--card:#17273a;--line:#2c4259;--blue:#6db6f2;--orange:#ff9d57;--green:#5fd39a;--sb:#173a58;--sg:#173b2c;--so:#3b2a1a;--mb:#13202f;--hy:#5a4a14;--hp:#6b4216;--hz:#1f5a3a;--hs:#1f5a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1.05rem;margin:18px 0 8px}p{margin:8px 0}
+.intro,.small,.explain{color:var(--muted)}.intro{max-width:800px;margin-bottom:20px}.small{font-size:.92rem}
+.toolbar,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px #18324b14}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 16px;margin:18px 0}
+label{font-weight:650}
+select,button{font:inherit;border-radius:9px;border:1px solid var(--line);padding:9px 12px;color:var(--ink);background:var(--card)}
+button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--blue);background:var(--sb)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,canvas:focus-visible,td:focus-visible{outline:3px solid #70b7f0;outline-offset:2px}
+.primary{background:var(--blue);color:#fff;border-color:var(--blue)}:root:not([data-theme="light"]) .primary{color:#0f1a26}
+.steps{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 12px}
+.chip{border-radius:999px;padding:5px 12px;font-size:.9rem;color:var(--muted);background:var(--card);font-weight:500}
+.chip.active{background:var(--sb);border-color:var(--blue);color:var(--blue);font-weight:700}.chip.done{color:var(--green)}
+.card{padding:20px;margin:12px 0}
+.mathbox{background:var(--mb);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0;overflow-x:auto;font:1.2rem/2.3 "Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.mathbox>div{white-space:nowrap}.mathbox.c{text-align:center}
+.vec{display:inline-grid;vertical-align:middle;gap:2px;padding:3px 10px;margin:0 3px;position:relative;text-align:center;line-height:1.3}
+.vec::before,.vec::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:2px solid currentColor}
+.vec::before{left:0;border-right:0}.vec::after{right:0;border-left:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.vx{position:relative;display:inline-block;font-style:italic}.vx::after{content:"→";position:absolute;left:.05em;top:-.62em;font-size:.65em;font-style:normal}
+.mat{border-collapse:collapse;font:1.15rem "Cambria Math","STIX Two Math",Georgia,serif;margin:6px 0}
+.mat td{padding:6px 13px;text-align:center;min-width:3.6rem;position:relative}
+.mat td.lab{font:.85rem system-ui,sans-serif;color:var(--muted);text-align:right;padding-right:16px;white-space:nowrap;min-width:0}
+.bl{border-left:2px solid var(--ink)}.br{border-right:2px solid var(--ink)}.b2{border-right:1.5px dashed var(--muted)}
+.mat td.bl::before,.mat td.bl::after,.mat td.br::before,.mat td.br::after{content:none;position:absolute;width:8px;height:2px;background:var(--ink)}
+.tp.bl::before{content:"";top:-1px;left:0}.tp.br::before{content:"";top:-1px;right:0}.bt.bl::after{content:"";bottom:-1px;left:0}.bt.br::after{content:"";bottom:-1px;right:0}
+.mat td.hp{background:var(--hp);font-weight:700}.mat td.hr{background:var(--hy)}.mat td.hz{background:var(--hz);font-weight:700}.mat td.hs{background:var(--hs);font-weight:700}
+.mat td.ck{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}.mat td.ck:hover{background:var(--hs)}
+.mats{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}.mats>div{overflow-x:auto;max-width:100%}
+.legendline{font-size:.88rem;color:var(--muted);margin:2px 0 6px}
+.op{border-left:4px solid var(--orange);background:var(--so);border-radius:8px;padding:12px 14px;margin:12px 0}
+.calc{border-left:4px solid var(--green);background:var(--sg);border-radius:8px;padding:12px 14px;margin:10px 0;font:1.1rem/1.9 "Cambria Math","STIX Two Math",Georgia,serif}
+.help-btn{margin-top:12px;color:var(--blue)}
+.help-panel{margin-top:12px;padding:13px 15px;border-left:4px solid var(--blue);background:var(--sb);border-radius:7px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.status{padding:12px 14px;border-radius:9px;background:var(--sg);margin-top:14px}.status.w{background:var(--so)}.result{font-weight:750;font-size:1.12rem}
+.why{border:1px solid var(--line);border-radius:10px;padding:4px 16px 10px;margin-top:14px}
+canvas{display:block;width:100%;height:480px;background:var(--mb);border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:.95rem;margin:9px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
+[hidden]{display:none!important}
+@media(max-width:760px){main{padding:18px 12px 36px}.card{padding:14px}canvas{height:360px}.mathbox{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>Geraden im Raum: LGS lösen und Lage erkennen</h1>
+<p class="intro">Setze zwei Geraden in Parameterform gleich und untersuche das entstehende überbestimmte lineare Gleichungssystem. Arbeite dich Schritt für Schritt durch die Rechnung. Mit „Hilfe!“ kannst du dir jeden Schritt genauer erklären lassen.</p>
+<div class="toolbar">
+<label for="relation">Aufgabentyp:</label>
+<select id="relation"><option value="any">Beliebig (zufällige Aufgabe)</option><option value="skew">Windschief</option><option value="parallel">Echt parallel</option><option value="same">Identisch</option><option value="intersect">Sie schneiden sich</option></select>
+<label for="source">Aufgaben:</label>
+<select id="source"><option value="mixed">Gemischt</option><option value="fixed">Nur feste Aufgaben</option><option value="gen">Nur selbst generierte</option></select>
+<button id="newTask" class="primary">Neue Aufgabe</button><span id="taskLabel" class="small" aria-live="polite"></span>
+</div>
+<div class="steps" id="stepNav" aria-label="Rechenschritte"></div>
+<section class="card" id="work" aria-live="polite"></section>
+<section class="card" id="graphSection" hidden>
+<h2>Lage der Geraden im dreidimensionalen Koordinatensystem</h2>
+<p class="small">Ziehen: Ansicht drehen · Mausrad oder Pinch-Tasten: zoomen · Pfeiltasten (Fokus auf Grafik): drehen.</p>
+<div class="legend"><span><i class="dot" style="background:#1769aa"></i>Gerade <i>g</i></span><span><i class="dot" style="background:#d66a19"></i>Gerade <i>h</i></span><span><i class="dot" style="background:#16734b"></i>Schnittpunkt <i>S</i></span><span>gestrichelt: Schatten auf dem Boden (<i>z</i> = −L)</span></div>
+<canvas id="plot" tabindex="0" role="img" aria-label="Drehbare räumliche Darstellung der beiden Geraden"></canvas>
+<div class="controls"><button id="zin">＋ Zoom</button><button id="zout">－ Zoom</button><button id="reset">Ansicht zurücksetzen</button></div>
+<p class="small">Die Geraden sind auf den dargestellten Würfel zugeschnitten. Die Pfeile zeigen die Richtungsvektoren, ausgehend von den Stützpunkten <i>P</i> und <i>Q</i>.</p>
+</section>
+</main>
+<script>
+(()=>{"use strict";
+const tasks=[
+{src:"Beispiel aus dem Aufschrieb",P:[1,2,1],v:[2,0,1],Q:[2,3,4],w:[0,1,-1]},
+{src:"Serlo, Aufgabe 1 a)",P:[0,8,-7],v:[1,2,-2],Q:[-9,0,7],w:[3,1,-4]},
+{src:"Serlo, Aufgabe 1 b)",P:[3,7,3],v:[6,9,-12],Q:[9,14,4],w:[-8,-12,16]},
+{src:"Serlo, Aufgabe 1 c)",P:[2,2,1],v:[9,-3,6],Q:[-7,5,-5],w:[-9,3,-6]},
+{src:"Serlo, Aufgabe 1 d)",P:[1,-2,1],v:[2,1,-3],Q:[-1,-2,2],w:[2,2,-5]},
+{src:"Serlo, Aufgabe 1 e)",P:[-2,1,1],v:[-1,1,3],Q:[1,-3,2],w:[2,-2,-6]},
+{src:"Serlo, Aufgabe 1 f)",P:[2,-1,3],v:[0,-2,1],Q:[1,0,-2],w:[-1,1,2]},
+{src:"Serlo, Aufgabe 1 g)",P:[7,-2,2],v:[2,3,1],Q:[1,0,3],w:[-4,-6,-2]},
+{src:"Klapptest 1, Aufgabe 1",P:[2,2,1],v:[9,-3,6],Q:[-4,4,-3],w:[-6,2,-4]},
+{src:"Klapptest 1, Aufgabe 2",P:[2,-1,2],v:[1,-2,1],Q:[1,3,-1],w:[-2,4,-2]},
+{src:"Klapptest 1, Aufgabe 3",P:[2,2,-3],v:[2,1,-1],Q:[3,0,-1],w:[1,-2,2]},
+{src:"Klapptest 1, Aufgabe 4",P:[1,-3,2],v:[1,2,-3],Q:[14,4,3],w:[2,-3,0]},
+{src:"Klapptest 1, Aufgabe 7",P:[2,-1,-3],v:[1,-3,2],Q:[4,-7,1],w:[-3,9,-6]},
+{src:"Klapptest 1, Aufgabe 8",P:[1,-2,1],v:[-4,-2,6],Q:[-1,-2,2],w:[-4,-4,10]},
+{src:"Klapptest 2, Aufgabe 6",P:[4,-6,-1],v:[1,1,2],Q:[1,0,3],w:[-4,-6,-2]},
+{src:"Klapptest 2, Aufgabe 7",P:[2,3,0],v:[-1,7,2],Q:[1,10,2],w:[-3,21,6]},
+{src:"Klapptest 2, Aufgabe 8",P:[7,-2,2],v:[2,3,1],Q:[4,-6,-1],w:[1,1,2]},
+{src:"Serlo, Aufgabe 1 o)",P:[-2,1,1],v:[-1,1,3],Q:[1,-3,2],w:[2,-2,6]}];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function kindOf(t){const d=t.Q.map((x,i)=>x-t.P[i]);if(multiple(t.v,t.w)!==null)return cross(d,t.v).every(x=>x===0)?"same":"parallel";return cross(t.v,t.w).reduce((s,x,i)=>s+x*d[i],0)===0?"intersect":"skew"}
+const help=[
+"Eine Gerade in Parameterform besteht aus einem Stützvektor (Ortsvektor eines Punktes der Geraden) und einem Richtungsvektor. Der Parameter r bzw. t kann jede reelle Zahl annehmen. Setzt man einen Wert ein, erhält man einen Punkt auf der Geraden.",
+"Zwei Geraden haben genau dann einen gemeinsamen Punkt, wenn es Parameter r und t gibt, für die ihre Ortsvektoren gleich sind. Deshalb setzt man die beiden Vektorausdrücke gleich. Die drei Koordinaten ergeben drei Gleichungen für nur zwei Unbekannte.",
+"Alle Terme mit Parametern kommen auf die linke Seite, die konstanten Vektoren auf die rechte. Der Stützvektor von g wird dazu von dem von h abgezogen, und der Term mit t wechselt beim Verschieben das Vorzeichen: r·v − t·w = Q − P.",
+"Jede Koordinatengleichung wird zu einer Zeile der erweiterten Matrix. Die erste Spalte enthält die Koeffizienten von r, die zweite die von t. Rechts vom Strich steht die jeweilige Koordinate von Q − P. Die Hauptdiagonale der Matrix läuft von Zeile 1/Spalte 1 nach Zeile 2/Spalte 2.",
+"Beim Gauß-Algorithmus wollen wir unter der Hauptdiagonalen Nullen erzeugen. Dazu multiplizieren wir die Zeile, in der Null entstehen soll, mit dem Eintrag der Hauptdiagonalen-Zeile und die Hauptdiagonalen-Zeile mit dem zu löschenden Eintrag (beide durch den größten gemeinsamen Teiler gekürzt) und subtrahieren bzw. addieren die Zeilen so, dass der Eintrag unter der Hauptdiagonalen genau verschwindet. Es wird immer nur mit ganzen Zahlen multipliziert, nie mit Brüchen. Diese Umformung ändert die Lösungsmenge nicht.",
+"Das Ergebnis hängt davon ab, wie die Stufenform aussieht: Eine Zeile 0 = c mit c ≠ 0 bedeutet „unlösbar“. Bleiben beide Hauptdiagonaleneinträge ungleich 0 und kein Widerspruch, ist das LGS eindeutig lösbar. Entstehen Nullzeilen (0 = 0) und bleibt ein Parameter frei, gibt es unendlich viele Lösungen."];
+const $=id=>document.getElementById(id);
+const work=$("work"),nav=$("stepNav"),gs=$("graphSection"),cv=$("plot"),rel=$("relation");
+let task,steps,stage=0,gauss=[],fin=[],sel=null,helpOpen=false,info;
+let yaw=-.75,el=.5,zoom=1;
+const z=x=>Math.abs(x)<1e-9?0:x,cl=m=>m.map(r=>r.slice()),add=(a,b)=>a.map((x,i)=>x+b[i]);
+function frac(x){x=z(x);if(Number.isInteger(x))return[x,1];for(let d=2;d<=60;d++){const n=x*d;if(Math.abs(n-Math.round(n))<1e-7)return[Math.round(n),d]}return[x,0]}
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function num(x,par){const[n,d]=frac(x),neg=n<0,a=Math.abs(n);let s;
+if(d===0)s=String(Number(Math.abs(x).toFixed(3))).replace(".",",");else if(d===1)s=String(a);else s=fr(a,d);
+s=(neg?"−":"")+s;return par&&neg?`(${s})`:s}
+const sgn=c=>z(c)<0?`− ${num(-c)}`:`+ ${num(c)}`;
+const vec=a=>`<span class="vec">${a.map(x=>`<span>${num(x)}</span>`).join("")}</span>`;
+const X=`<span class="vx">x</span>`;
+const lineEq=(n,P,v,p)=>`<div><i>${n}</i>: ${X} = ${vec(P)} + <i>${p}</i> · ${vec(v)}</div>`;
+const eqs=["I.","II.","III."];
+
+function matrix(m,o={}){const hl=o.hl||{};
+return `<table class="mat" aria-label="Erweiterte Matrix">${m.map((row,i)=>`<tr><td class="lab">Zeile ${i+1}</td>${row.map((x,j)=>{
+const c=[j===0?"bl":"",j===2?"br":"",j===1?"b2":"",j===0||j===2?(i===0?"tp":i===2?"bt":""):"",hl[i+","+j]||"",o.click&&o.click(i)?"ck":""];
+const ck=o.click&&o.click(i);
+return `<td class="${c.join(" ")}"${ck?` tabindex="0" role="button" data-r="${i}" data-c="${j}" aria-label="Rechnung für Zeile ${i+1}, Spalte ${j+1} anzeigen"`:""}>${num(x)}</td>`}).join("")}</tr>`).join("")}</table>`}
+
+function makeGauss(M){let m=cl(M),log=[],p=0;
+for(let c=0;c<2&&p<3;c++){let f=p;while(f<3&&Math.abs(m[f][c])<1e-9)f++;
+if(f===3)continue;
+if(f!==p){const before=cl(m);[m[f],m[p]]=[m[p],m[f]];log.push({t:"swap",c,p,r:f,before,after:cl(m)})}
+for(let r=p+1;r<3;r++){if(Math.abs(m[r][c])<1e-9)continue;
+const gcd=(x,y)=>y?gcd(y,x%y):x,a=m[p][c],b=m[r][c],g=gcd(Math.round(Math.abs(a)),Math.round(Math.abs(b))),al=Math.abs(a)/g,be=Math.sign(a)*b/g,before=cl(m);
+for(let j=0;j<3;j++)m[r][j]=z(al*m[r][j]-be*m[p][j]);
+log.push({t:"el",c,p,r,a,b,al,be,before,after:cl(m)})}
+p++}
+return{log,final:m}}
+
+function multiple(v,w){const i=v.findIndex(x=>Math.abs(x)>1e-9),k=w[i]/v[i];return w.every((x,j)=>Math.abs(x-k*v[j])<1e-9)?k:null}
+function analyze(m){const bad=m.findIndex(r=>Math.abs(r[0])<1e-9&&Math.abs(r[1])<1e-9&&Math.abs(r[2])>1e-9);
+if(bad>=0)return{k:"none",bad};
+const nz=m.filter(r=>Math.abs(r[0])>1e-9||Math.abs(r[1])>1e-9).length;
+if(nz>=2){const t=m[1][2]/m[1][1],r=(m[0][2]-m[0][1]*t)/m[0][0];return{k:"one",r,t,S:task.P.map((x,i)=>x+r*task.v[i])}}
+return{k:"inf"}}
+
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rv=m=>[ri(-m,m),ri(-m,m),ri(-m,m)];
+function gen(k){for(let n=0;n<500;n++){
+const P=rv(5),v=rv(3);if(v.every(x=>x===0))continue;let w,Q;
+if(k==="same"||k==="parallel"){const m=ri(-3,3);if(!m)continue;w=v.map(x=>x*m);
+if(k==="same"){const a=ri(-3,3);if(!a)continue;Q=P.map((x,i)=>x+a*v[i])}else Q=rv(6)}
+else{w=rv(3);if(k==="intersect"){const r=ri(-3,3),t=ri(-3,3);Q=P.map((x,i)=>x+r*v[i]-t*w[i])}else Q=rv(6)}
+if(kindOf({P,v,Q,w})===k&&Math.max(...Q.map(Math.abs))<=12)return{src:"Selbst generierte Aufgabe",P,v,Q,w}}
+return tasks[0]}
+function chooseTask(){const t=rel.value,k=t==="any"?["intersect","skew","parallel","same"][ri(0,3)]:t,pool=tasks.filter(x=>kindOf(x)===k),pick=pool.length&&($("source").value==="fixed"||($("source").value==="mixed"&&Math.random()<.5))?pool[Math.floor(Math.random()*pool.length)]:gen(k);
+task=Object.assign({kind:kindOf(pick)},pick);
+const d=task.Q.map((x,i)=>x-task.P[i]);task.d=d;
+const M=[0,1,2].map(i=>[task.v[i],-task.w[i],d[i]]);
+const g=makeGauss(M);gauss=g.log;fin=g.final;info=analyze(fin);task.S=info.S||null;
+steps=["Geradengleichungen","Gleichsetzen","Umstellen","Matrix",
+...gauss.map(s=>s.t==="swap"?"Gauß-Algorithmus: Zeilentausch":`Gauß-Algorithmus: Spalte ${s.c+1}, Zeile ${s.r+1}`),"Lösung & Lage"];
+stage=0;sel=null;helpOpen=false;$("taskLabel").textContent="Quelle: "+task.src;render()}
+
+const hb=i=>`<button class="help-btn" data-help="1" aria-expanded="${helpOpen}">${helpOpen?"Hilfe schließen":"Hilfe!"}</button>${helpOpen?`<div class="help-panel">${help[i]}</div>`:""}`;
+const ord=["ersten","zweiten"];
+
+function content(){const{P,v,Q,w,d}=task,G=gauss.length;
+if(stage===0)return `<h2>Die vollständigen Geradengleichungen</h2><p>Notiere beide Geraden in Parameterform. Verwende für <i>g</i> den Parameter <i>r</i> und für <i>h</i> den Parameter <i>t</i>.</p>
+<div class="mathbox">${lineEq("g",P,v,"r")}${lineEq("h",Q,w,"t")}</div>
+<p class="explain">Die Vektoren ${vec(P)} und ${vec(Q)} sind die Stützvektoren, ${vec(v)} und ${vec(w)} die Richtungsvektoren.</p>${hb(0)}`;
+if(stage===1)return `<h2>Gleichsetzen</h2><p>Die rechten Seiten der beiden Geradengleichungen werden gleichgesetzt:</p>
+<div class="mathbox c"><div>${vec(P)} + <i>r</i> · ${vec(v)} = ${vec(Q)} + <i>t</i> · ${vec(w)}</div></div>
+<p>Die drei Koordinaten dieser Vektorgleichung liefern drei Gleichungen mit den zwei Unbekannten <i>r</i> und <i>t</i>.</p>${hb(1)}`;
+if(stage===2)return `<h2>Parametervektoren auf eine Seite bringen</h2><p>Ziehe den Stützvektor von <i>g</i> auf beiden Seiten ab und verschiebe den Parameterterm von <i>h</i> nach links:</p>
+<div class="mathbox c"><div><i>r</i> · ${vec(v)} − <i>t</i> · ${vec(w)} = ${vec(Q)} − ${vec(P)}</div><div><i>r</i> · ${vec(v)} − <i>t</i> · ${vec(w)} = ${vec(d)}</div></div>
+<p>Links stehen nur noch die Parameterterme, rechts der konstante Vektor.</p>${hb(2)}`;
+if(stage===3)return `<h2>Koordinatengleichungen und Matrix</h2><p>Schreibe die Vektorgleichung koordinatenweise als überbestimmtes LGS:</p>
+<div class="mathbox">${[0,1,2].map(i=>`<div>${eqs[i]}&nbsp; ${num(v[i])}·<i>r</i> ${sgn(-w[i])}·<i>t</i> = ${num(d[i])}</div>`).join("")}</div>
+<p>Die Koeffizienten von <i>r</i> (Spalte 1) und <i>t</i> (Spalte 2) stehen links vom Strich, die rechte Seite rechts davon:</p>
+${matrix([0,1,2].map(i=>[v[i],-w[i],d[i]]))}${hb(3)}`;
+if(stage<4+G)return gaussStage(gauss[stage-4]);
+return result()}
+
+function gaussStage(it){const{p,r,c,before,after}=it;
+const goal=`<p class="explain">Ziel des Gauß-Algorithmus: <b>unter der Hauptdiagonalen Nullen erzeugen</b>. Die Hauptdiagonale besteht aus den Einträgen in Zeile 1/Spalte 1 und Zeile 2/Spalte 2.</p>`;
+const click=i=>i===r,hl={};
+if(it.t==="swap"){hl[p+","+c]="hp";hl[r+","+c]="hr";
+const hb2={};if(sel){for(let j=0;j<3;j++)hb2[sel[0]+","+j]="hs"}
+return `<h2>Gauß-Algorithmus</h2>${goal}<h3>Zeilen tauschen</h3>
+<p>Auf der Hauptdiagonalen (Zeile ${p+1}, Spalte ${c+1}) steht eine 0. Damit wir in der ${ord[c]} Spalte mit der ${ord[c]} Zeile Null erzeugen können, brauchen wir dort einen Eintrag ungleich 0. Deshalb tauschen wir <b>Zeile ${p+1}</b> und <b>Zeile ${r+1}</b>.</p>
+<div class="op"><b>Zeilenumformung:</b> Zeile ${p+1} ↔ Zeile ${r+1}</div>
+<div class="mats"><div><div class="legendline">Vorher</div>${matrix(before,{hl})}</div><div><div class="legendline">Nachher (Zeile anklicken: Herkunft der Einträge)</div>${matrix(after,{click:i=>i===p||i===r,hl:sel?{[sel[0]+","+sel[1]]:"hs"}:{}})}</div></div>
+${sel?`<div class="calc">Zeile ${sel[0]+1}, Spalte ${sel[1]+1}: Dieser Eintrag stammt aus Zeile ${(sel[0]===p?r:p)+1} der Matrix davor: <b>${num(after[sel[0]][sel[1]])}</b></div>`:`<p class="small">Klicke auf einen Eintrag der neuen Matrix, um zu sehen, woher er kommt.</p>`}${hb(4)}`}
+const al=it.al,be=it.be,ab=Math.abs(be),op=be<0?"+":"−",pr=before[p],rr=before[r],nm=ord[c],tm=(k,row)=>k===1?`Zeile ${row}`:`${k} · Zeile ${row}`;
+hl[p+","+c]="hp";hl[r+","+c]="hr";
+if(sel){for(let j=0;j<3;j++){hl[p+","+j]=(j===sel[1])?"hs":hl[p+","+j]||"";hl[r+","+j]=(j===sel[1])?"hs":hl[r+","+j]||""}}
+const res={};res[r+","+c]="hz";if(sel)res[sel[0]+","+sel[1]]="hs";
+let calc=`<p class="small">Klicke auf einen Eintrag in Zeile ${r+1} der neuen Matrix, um die Rechnung zu sehen.</p>`;
+if(sel){const j=sel[1],a0=before[r][j],pv=before[p][j];
+calc=`<div class="calc"><b>Zeile ${r+1}, Spalte ${j+1}:</b> neuer Eintrag = ${al} · (alter Eintrag aus Zeile ${r+1}) ${op} ${ab} · (Eintrag aus Zeile ${p+1})<br>= ${al} · ${num(a0,true)} ${op} ${ab} · ${num(pv,true)} = ${num(al*a0)} ${op} ${num(ab*pv,true)} = <b>${num(after[r][j])}</b></div>`}
+return `<h2>Gauß-Algorithmus</h2>${goal}
+<h3>In der ${nm} Spalte mit der ${nm} Zeile Null erzeugen</h3>
+<p>Wir rechnen mit dem Eintrag <b>${num(it.a)}</b> auf der Hauptdiagonalen (Zeile ${p+1}, Spalte ${c+1}, orange) und mit dem Eintrag <b>${num(it.b)}</b> darunter (Zeile ${r+1}, Spalte ${c+1}, gelb), der zu 0 werden soll.</p>
+<div class="op"><div><b>Nur mit ganzen Zahlen:</b> Damit ${num(it.b)} zu 0 wird, multiplizieren wir Zeile ${r+1} mit <b>${al}</b> und Zeile ${p+1} mit <b>${ab}</b> und ${be<0?"addieren":"subtrahieren"} die Zeilen anschließend.</div>
+<div><b>Zeilenumformung:</b> neue Zeile ${r+1} = ${tm(al,r+1)} ${op} ${tm(ab,p+1)}</div>
+<div class="small">Zwischenrechnung: ${al} · Zeile ${r+1} = ( ${rr.map(x=>num(al*x)).join(" | ")} ) und ${ab} · Zeile ${p+1} = ( ${pr.map(x=>num(ab*x)).join(" | ")} )</div></div>
+<div class="mats"><div><div class="legendline">Matrix vorher</div>${matrix(before,{hl})}</div>
+<div><div class="legendline">Matrix nachher – Einträge von Zeile ${r+1} anklicken</div>${matrix(after,{click,hl:res})}</div></div>${calc}${hb(4)}`}
+
+function result(){const{P,v,Q,w}=task,m=fin,k=info.k;let title,why,lage;
+const rows=`${matrix(m)}`;
+if(k==="one"){const{r,t,S}=info;title="Das LGS ist eindeutig lösbar – die Geraden schneiden sich.";
+why=`<h3>Warum ist das LGS eindeutig lösbar?</h3>
+<p>Unter der Hauptdiagonalen stehen nur Nullen. Die Einträge auf der Hauptdiagonalen (${num(m[0][0])} in Zeile 1/Spalte 1 und ${num(m[1][1])} in Zeile 2/Spalte 2) sind beide ungleich 0. Zeile 3 lautet 0 = 0 und ist immer wahr, es entsteht also kein Widerspruch. Zwei Unbekannte werden durch zwei brauchbare Gleichungen festgelegt, daher gibt es genau eine Lösung.</p>
+<div class="calc">Zeile 2: ${num(m[1][1])}·<i>t</i> = ${num(m[1][2])} ⇒ <i>t</i> = ${num(t)}<br>Zeile 1: ${num(m[0][0])}·<i>r</i> ${sgn(m[0][1])}·<i>t</i> = ${num(m[0][2])} ⇒ <i>r</i> = ${num(r)}<br>Schnittpunkt: <i>S</i> = ${vec(S)}</div>`;
+lage=`<h3>Was bedeutet das für die Lage der Geraden?</h3><p>Es gibt genau ein Parameterpaar (<i>r</i>, <i>t</i>), also genau einen gemeinsamen Punkt. Die Geraden <b>schneiden sich</b> im Punkt <i>S</i>. Probe: Setzt man <i>r</i> = ${num(r)} in <i>g</i> und <i>t</i> = ${num(t)} in <i>h</i> ein, erhält man beide Male ${vec(S)}.</p>`}
+else if(k==="inf"){const a=m[0][0],b=m[0][1],c=m[0][2];title="Das LGS ist allgemeingültig lösbar (unendlich viele Lösungen) – die Geraden sind identisch.";
+why=`<h3>Warum ist das LGS allgemeingültig lösbar?</h3>
+<p>Beim Gauß-Algorithmus wurde unter der Hauptdiagonalen Null erzeugt, und dabei sind die Zeilen 2 und 3 zu 0 = 0 geworden. Diese Aussage stimmt für alle <i>r</i> und <i>t</i>. Übrig bleibt nur eine Gleichung für zwei Unbekannte; in der zweiten Spalte steht auf der Hauptdiagonalen keine führende Zahl. Deshalb ist <i>t</i> frei wählbar.</p>
+<div class="calc">Zeile 1: ${num(a)}·<i>r</i> ${sgn(b)}·<i>t</i> = ${num(c)}<br>Mit <i>t</i> = λ (beliebig): <i>r</i> = ${num(c/a)} ${sgn(-b/a)}·λ</div>`;
+lage=`<h3>Was bedeutet das für die Lage der Geraden?</h3><p>Jeder Wert von λ liefert einen gemeinsamen Punkt. Die Geraden haben unendlich viele gemeinsame Punkte, sie liegen aufeinander: Sie sind <b>identisch</b>. (Die Richtungsvektoren sind Vielfache voneinander: ${vec(w)} = ${num(multiple(v,w))} · ${vec(v)}, und ein Stützpunkt liegt auf beiden Geraden.)</p>`}
+else{const row=m[info.bad],kk=multiple(v,w),par=kk!==null;
+title="Das LGS ist unlösbar – die Geraden haben keinen gemeinsamen Punkt.";
+const rowsL=[0,1,2].map(i=>{const a=v[i],b=w[i];return Math.abs(a)<1e-9?`${num(b)} = <i>k</i> · 0 &nbsp;⇒&nbsp; ${Math.abs(b)<1e-9?"für jedes <i>k</i> erfüllt":"Widerspruch"}`:`${num(b)} = <i>k</i> · ${num(a,true)} &nbsp;⇒&nbsp; <i>k</i> = ${num(b/a)}`});
+why=`<h3>Warum ist das LGS unlösbar?</h3>
+<p>Nachdem unter der Hauptdiagonalen Nullen erzeugt wurden, lautet Zeile ${info.bad+1}:</p>
+<div class="calc">0·<i>r</i> + 0·<i>t</i> = ${num(row[2])} &nbsp;⇒&nbsp; 0 = ${num(row[2])}</div>
+<p>Das ist eine falsche Aussage, ein Widerspruch. Kein Parameterpaar (<i>r</i>, <i>t</i>) erfüllt alle drei Gleichungen gleichzeitig.</p>`;
+lage=`<h3>Was bedeutet das für die Lage der Geraden?</h3><p>Es gibt keinen gemeinsamen Punkt: Die Geraden <b>schneiden sich nicht</b> und sind <b>nicht identisch</b>. Um die Lage endgültig zu bestimmen, untersuchen wir, ob die Richtungsvektoren <b>kollinear, d. h. linear abhängig bzw. Vielfache voneinander</b> sind. Dazu setzen wir ${vec(w)} = <i>k</i> · ${vec(v)} an und berechnen <i>k</i> zeilenweise:</p>
+<div class="calc">${rowsL.map(s=>`<div>${s}</div>`).join("")}</div>
+${par?`<p>In allen Zeilen ergibt sich dasselbe <i>k</i> = ${num(kk)}. Die Richtungsvektoren sind also kollinear, d. h. linear abhängig bzw. Vielfache voneinander. Weil die Geraden keinen gemeinsamen Punkt haben, sind sie <b>echt parallel</b>.</p>`
+:`<p>Es ergibt sich kein einheitliches <i>k</i>. Die Richtungsvektoren sind also nicht kollinear, d. h. linear unabhängig, und die Geraden sind nicht parallel. Da sie sich auch nicht schneiden, sind sie <b>windschief</b>.</p>`}`}
+return `<h2>Stufenform, Lösbarkeit und Lage</h2><p>Die Matrix nach dem Gauß-Algorithmus:</p>${rows}
+<div class="status ${k==="none"?"w":""}"><div class="result">${title}</div></div>
+<div class="why">${why}${lage}</div>${hb(5)}
+<p class="small">Darunter findest du die räumliche Darstellung der beiden Geraden.</p>`}
+
+function render(){nav.innerHTML=steps.map((s,i)=>`<button class="chip${i===stage?" active":""}${i<stage?" done":""}" data-s="${i}">${s}</button>`).join("");
+work.innerHTML=content()+`<div class="controls"><button id="prev"${stage?"":" disabled"}>Zurück</button><button id="next" class="primary"${stage===steps.length-1?" disabled":""}>${stage===steps.length-2?"Ergebnis anzeigen":"Weiter"}</button></div>`;
+const last=stage===steps.length-1;gs.hidden=!last;if(last)requestAnimationFrame(draw)}
+const go=n=>{stage=n;sel=null;helpOpen=false;render()};
+work.addEventListener("click",e=>{const t=e.target.closest("[data-r],[data-help],#prev,#next");if(!t)return;
+if(t.dataset.help){helpOpen=!helpOpen;render()}else if(t.dataset.r!==undefined){sel=[+t.dataset.r,+t.dataset.c];render()}
+else if(t.id==="prev")go(stage-1);else go(stage+1)});
+work.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.r!==undefined){e.preventDefault();e.target.click()}});
+nav.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&+b.dataset.s<=stage)go(+b.dataset.s)});
+$("newTask").addEventListener("click",chooseTask);
+
+function clip(B,d,L){let a=-1e9,b=1e9;for(let k=0;k<3;k++){if(Math.abs(d[k])<1e-9){if(Math.abs(B[k])>L)return null;continue}
+let s1=(-L-B[k])/d[k],s2=(L-B[k])/d[k];if(s1>s2)[s1,s2]=[s2,s1];a=Math.max(a,s1);b=Math.min(b,s2)}return a<=b?[a,b]:null}
+
+function draw(){if(!task)return;const R=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+if(!R.width)return;cv.width=Math.round(R.width*dpr);cv.height=Math.round(R.height*dpr);
+const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+const W=R.width,H=R.height,cs=getComputedStyle(document.documentElement),V=n=>cs.getPropertyValue(n).trim();
+const ink=V("--ink"),mut=V("--muted"),lin=V("--line"),blue="#1f7fd0",org="#e0731d",grn="#1fa56a";
+const{P,v,Q,w,S}=task;
+const L=Math.max(4,Math.ceil(Math.max(...[P,Q,add(P,v),add(Q,w),S||[0,0,0]].flat().map(Math.abs))+1));
+const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(el),se=Math.sin(el),D=5*L,sc=Math.min(W,H)/(L*3.7)*zoom;
+const pr=p=>{const x=p[0]*ca-p[1]*sa,y=p[0]*sa+p[1]*ca,u=p[2]*ce+y*se,d=y*ce-p[2]*se,s=D/(D+d);return[W/2+x*sc*s,H/2-u*sc*s,s]};
+const seg=(a,b,col,wd,dash,al)=>{const A=pr(a),B=pr(b);c.globalAlpha=al||1;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.strokeStyle=col;c.lineWidth=wd;c.setLineDash(dash||[]);c.stroke();c.globalAlpha=1;c.setLineDash([])};
+const arrow=(a,b,col,wd)=>{seg(a,b,col,wd);const A=pr(a),B=pr(b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,h=10;
+c.beginPath();c.moveTo(B[0],B[1]);c.lineTo(B[0]-h*ux+h*.4*uy,B[1]-h*uy-h*.4*ux);c.lineTo(B[0]-h*ux-h*.4*uy,B[1]-h*uy+h*.4*ux);c.closePath();c.fillStyle=col;c.fill()};
+const txt=(s,p,col,dx,dy,f)=>{const q=pr(p);c.font=f||"13px system-ui,sans-serif";c.fillStyle=col;c.fillText(s,q[0]+(dx||0),q[1]+(dy||0))};
+c.textBaseline="middle";
+const st=Math.ceil(L/4);
+for(let i=-Math.floor(L/st)*st;i<=L;i+=st){seg([i,-L,-L],[i,L,-L],lin,1);seg([-L,i,-L],[L,i,-L],lin,1)}
+[-L,L].forEach(a=>[-L,L].forEach(b=>{seg([a,b,-L],[a,b,L],mut,1,[3,4],.55);seg([a,-L,b],[a,L,b],mut,1,null,.5);seg([-L,a,b],[L,a,b],mut,1,null,.5)}));
+[[0,"x"],[1,"y"],[2,"z"]].forEach(([k,n])=>{const a=[0,0,0],b=[0,0,0];a[k]=-L;b[k]=L;arrow(a,b,ink,1.8);
+const e=[0,0,0];e[k]=L+.9;txt(n,e,ink,-4,0,"italic bold 16px Georgia,serif");
+for(let i=-L+ (L%st);i<=L;i+=st){if(!i)continue;const p=[0,0,0];p[k]=i;const q=pr(p);c.beginPath();c.arc(q[0],q[1],2,0,7);c.fillStyle=ink;c.fill();txt(String(i).replace("-","−"),p,mut,6,k===2?0:12,"11px system-ui,sans-serif")}});
+const lines=[[P,v,blue,"g",[]],[Q,w,org,"h",task.kind==="same"?[9,7]:[]]];
+lines.forEach(([B,d,col,n,dash])=>{const r=clip(B,d,L);if(!r)return;const A=B.map((x,i)=>x+r[0]*d[i]),E=B.map((x,i)=>x+r[1]*d[i]);
+seg([A[0],A[1],-L],[E[0],E[1],-L],col,2,[4,5],.5)});
+lines.forEach(([B,d,col,n,dash])=>{const r=clip(B,d,L);if(!r)return;const A=B.map((x,i)=>x+r[0]*d[i]),E=B.map((x,i)=>x+r[1]*d[i]);
+seg(A,E,col,3.6,dash);txt(n,E,col,6,-8,"italic bold 17px Georgia,serif")});
+lines.forEach(([B,d,col],i)=>{arrow(B,add(B,d),i?"#a84f0b":"#0f4f8a",2.6);});
+[[P,"P",blue],[Q,"Q",org]].forEach(([p,n,col])=>{const q=pr(p);c.beginPath();c.arc(q[0],q[1],5.5*q[2],0,7);c.fillStyle=col;c.fill();c.strokeStyle=V("--card");c.lineWidth=2;c.stroke();txt(n+"("+p.join("|").replace(/-/g,"−")+")",p,ink,9,-12,"bold 12px system-ui,sans-serif")});
+if(S){const q=pr(S);c.beginPath();c.arc(q[0],q[1],8*q[2],0,7);c.fillStyle=grn;c.fill();c.strokeStyle=V("--card");c.lineWidth=2.5;c.stroke();txt("S("+S.map(x=>String(Number(x.toFixed(2))).replace("-","−")).join("|")+")",S,grn,12,14,"bold 13px system-ui,sans-serif")}}
+
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing"});
+cv.addEventListener("pointermove",e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;el=Math.max(-.2,Math.min(1.5,el+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()});
+["pointerup","pointercancel"].forEach(n=>cv.addEventListener(n,()=>{drag=null;cv.style.cursor="grab"}));
+const zm=f=>{zoom=Math.max(.6,Math.min(2.4,zoom*f));draw()};
+cv.addEventListener("wheel",e=>{e.preventDefault();zm(e.deltaY<0?1.1:.9)},{passive:false});
+cv.addEventListener("keydown",e=>{const m={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];el=Math.max(-.2,Math.min(1.5,el+m[1]));draw()}});
+$("zin").onclick=()=>zm(1.2);$("zout").onclick=()=>zm(1/1.2);$("reset").onclick=()=>{yaw=-.75;el=.5;zoom=1;draw()};
+window.addEventListener("resize",()=>{if(!gs.hidden)draw()});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!gs.hidden)draw()});
+rel.addEventListener("change",chooseTask);$("source").addEventListener("change",chooseTask);
+chooseTask();
+})();
+</script>
+</body>
+</html>
